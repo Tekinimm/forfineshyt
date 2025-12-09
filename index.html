@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trileçe Günlüğü</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        .trilece {
+            width: 200px;
+            height: 200px;
+            background: #f9e4b7;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            margin: 0 auto 20px;
+        }
+
+        .trilece:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .trilece::before {
+            content: '🍰';
+            font-size: 80px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .trilece::after {
+            content: '🥛✨';
+            font-size: 40px;
+            position: absolute;
+            bottom: -10px;
+            right: -10px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 600px;
+            margin: 20px auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            opacity: 0;
+            transform: scale(0.8) rotateX(-20deg);
+            transform-origin: center;
+            pointer-events: none;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .card.active {
+            opacity: 1;
+            transform: scale(1) rotateX(0deg);
+            pointer-events: all;
+        }
+
+        .diary-text {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #2d3436;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .recipe {
+            background: #ffeaa7;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #f39c12;
+        }
+
+        .recipe-title {
+            font-weight: bold;
+            color: #d63031;
+            margin-bottom: 10px;
+        }
+
+        .close-btn {
+            background: #d63031;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: #c0392b;
+            transform: scale(1.05);
+        }
+
+        h1 {
+            color: #2d3436;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .falling-trilece {
+            position: fixed;
+            font-size: 30px;
+            animation: fall linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0.5;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Trileçe Günlüğü</h1>
+        <div class="trilece" onclick="openCard()"></div>
+        <p style="color: #2d3436; font-size: 18px; margin-top: 20px; font-weight: bold;">trileçe yapmayı bilmiyor musun? TIKLA DA GÖR</p>
+        
+        <div class="card" id="card">
+            <div class="diary-text">
+                9 Aralik 2025 Sali gunu hahyt cok mutluyum<br><br>
+                ALLAH KAHRETSIN GÜNLÜK TAMAM MI ALLAH KAH-RET-SIN. Bugün yine Zehra'nın gözlerine baktım ve ALLAH KAHRETSIN o gözler beni bitiriyor. Her bakışında kayboluyorum oglum bu ne boyle ya. Sanki dünya duruyor onun gözlerine baktığımda. Sürekli ders çalışıyorum full grind her gün 100% disiplin ama aklım hep onda. Zehra'nın gözleri kadar tatlı bi şey olamaz zaten. O gözler varken kim trileçeye bakıyor ki mallar iste. Neyse işte dedim ya ALLAH KAHRETSIN çok güzel gözleri var.
+            </div>
+            
+            <div class="recipe">
+                <div class="recipe-title">Trileçe tarifi:</div>
+                Zehra'nın gözleri artı süt
+            </div>
+            
+            <button class="close-btn" onclick="closeCard()">Kapat</button>
+        </div>
+    </div>
+
+    <script>
+        function openCard() {
+            document.getElementById('card').classList.add('active');
+        }
+
+        function closeCard() {
+            document.getElementById('card').classList.remove('active');
+        }
+
+        // Trileçe yağmuru
+        function createFallingTrilece() {
+            const trilece = document.createElement('div');
+            trilece.className = 'falling-trilece';
+            trilece.textContent = '🍰';
+            trilece.style.left = Math.random() * 100 + '%';
+            trilece.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            trilece.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(trilece);
+
+            setTimeout(() => {
+                trilece.remove();
+            }, 8000);
+        }
+
+        // Her 800ms'de bir trileçe oluştur
+        setInterval(createFallingTrilece, 800);
+        
+        // Başlangıçta birkaç tane oluştur
+        for(let i = 0; i < 5; i++) {
+            setTimeout(createFallingTrilece, i * 300);
+        }
+    </script>
+</body>
+</html>
